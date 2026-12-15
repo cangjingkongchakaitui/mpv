@@ -455,8 +455,14 @@ static int preinit(struct vo *vo)
 {
     struct priv *p = vo->priv;
     struct ra_ctx_opts *ctx_opts = mp_get_config_group(vo, vo->global, &ra_ctx_conf);
-    ctx_opts->want_alpha = mppl_video_opts_want_alpha(vo->global);
-    p->ra_ctx = ra_ctx_create(vo, *ctx_opts);
+    struct ra_ctx_opts options = *ctx_opts;
+    options.want_alpha = mppl_video_opts_want_alpha(vo->global);
+    if (vo->extra.android_dovi_fel) {
+        static struct m_obj_settings androidvk[] = {{.name = "androidvk"}, {0}};
+        options.context_list = androidvk;
+        options.context_type_list = NULL;
+    }
+    p->ra_ctx = ra_ctx_create(vo, options);
     talloc_free(ctx_opts);
     if (!p->ra_ctx)
         return -1;

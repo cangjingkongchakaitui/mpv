@@ -273,6 +273,7 @@ struct vo_extra {
     void *wakeup_ctx;
     bool prefer_hdr_output;
     bool native_dovi_sink; // This output was selected for native Dolby Vision.
+    bool android_dovi_fel; // Use the Android Vulkan context for this output.
     int64_t retained_video_wid; // Surface with a buffer from the previous VO
 };
 
